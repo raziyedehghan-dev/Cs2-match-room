@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS2 Match Room</title><link rel="stylesheet" href="/style.css"></head><body><div class="bg"></div><main class="wrap">
+<header><div class="brand">CS<span>2</span> <small>MATCH ROOM</small></div><div class="header-right"><span id="who"></span><button id="logout" class="ghost small">خروج</button></div></header>
+<section id="login" class="card login"><div class="eyebrow">WELCOME TO THE SERVER</div><h1>ورود به اتاق مسابقه</h1><p class="muted">نام کاربری و رمز عبور خود را وارد کنید.</p>
+<form id="loginForm"><label>نام کاربری<input name="username" required autocomplete="username"></label><label>رمز عبور<input name="password" type="password" required autocomplete="current-password"></label><button class="primary">ورود</button></form><p id="loginError" class="error"></p></section>
+<section id="app" hidden>
+<section class="hero"><div class="hero-copy"><div class="eyebrow">THE ULTIMATE COMMUNITY ARENA</div><h1>وقتشه <span>بازی</span> رو شروع کنیم.</h1><p>لابی بساز، تیمت رو بچین و برای انتخاب مپ وارد رقابت شو.</p><div class="hero-tags"><span>✦ LIVE LOBBY</span><span>◈ MAP VETO</span><span>⚡ CS2 COMMUNITY</span></div></div><div class="hero-mark"><div class="crosshair">＋</div><strong>CS<span>2</span></strong><small>READY UP</small></div></section>
+<div class="serverbar card"><div><div class="eyebrow">COMMUNITY SERVER</div><b>IP سرور</b><span id="serverIp" class="server-ip">هنوز ثبت نشده</span><button type="button" id="copyIp" class="copy-btn" title="کپی IP">کپی IP</button></div><form id="ipForm"><input name="ip" placeholder="مثلاً 123.45.67.89:27015" maxlength="100"><button class="secondary">ثبت IP</button></form><small>همه کاربران می‌توانند IP را تغییر دهند.</small></div>
+<div class="grid"><aside class="card side"><div class="eyebrow">CONTROL PANEL</div><h2>پنل مسابقه</h2>
+<div id="adminPanel" hidden><h3>مدیریت بازیکنان</h3><form id="addUser"><input name="username" placeholder="نام کاربری بازیکن" required><input name="password" placeholder="رمز عبور" required minlength="6"><button class="secondary">＋ افزودن بازیکن</button></form>
+<h3>مدیریت بازی</h3><button id="newMatch" class="primary">＋ New Match</button><button id="resetMatch" class="ghost">بستن مسابقه</button><p class="hint">با New Match برای همه کاربران لابی جدید ساخته می‌شود.</p></div>
+<div id="playerPanel" hidden><p class="muted">با ساخت مسابقه جدید، وارد لابی شو.</p><button id="join" class="primary">ورود به مسابقه</button></div>
+<hr><h3>پروفایل بازیکنان</h3><p class="hint">برای دیدن آمار هر بازیکن روی نامش بزن.</p><div id="users" class="users"></div>
+</aside><div class="content">
+<section class="card match"><div class="row"><div><div class="eyebrow">LIVE MATCH</div><h1 id="matchTitle">هنوز مسابقه‌ای ساخته نشده</h1></div><span id="status" class="pill">OFFLINE</span></div>
+<div id="empty" class="empty">منتظر شروع مسابقه توسط ادمین هستیم…</div>
+<div id="lobby" hidden><h3>بازیکنان حاضر در لابی <span id="count" class="muted"></span></h3><div id="participants" class="chips"></div><div class="ready-bar"><div><b id="readyCount">0 / 0 آماده</b><p id="readyHint" class="hint">برای شروع، همه بازیکنان باید Ready شوند.</p></div><button id="readyButton" class="primary">✓ Ready</button></div></div>
+<div id="teams" hidden><h3>تیم‌بندی تصادفی</h3><div class="teams"><div class="team"><b>TEAM A</b><div id="teamA"></div></div><div class="team"><b>TEAM B</b><div id="teamB"></div></div></div></div>
+<div id="veto" hidden><div class="row"><h3>نقشه‌بن (MAP VETO)</h3><span id="turn" class="pill"></span></div><p class="muted">هر تیم به نوبت یک مپ را حذف می‌کند. اعضای تیمِ نوبت می‌توانند بن را ثبت کنند.</p><div id="maps" class="maps"></div><h3>مپ‌های بن‌شده</h3><div id="banned" class="chips"></div></div>
+<div id="winner" hidden class="winner"><div class="eyebrow">FINAL MAP</div><h2>مپ نهایی انتخاب شد!</h2><div id="winnerMap"></div></div>
+</section>
+<section class="card profiles-section"><div class="row"><div><div class="eyebrow">PLAYER DATABASE</div><h2>پروفایل و آمار بازیکنان</h2></div><span class="pill">PUBLIC STATS</span></div><input id="profileSearch" class="profile-search" placeholder="جست‌وجوی بازیکن..." aria-label="جست‌وجوی بازیکن"><div id="profileGrid" class="profile-grid"></div></section>
+</div></div></section>
+<div id="profileModal" class="modal" hidden><div class="modal-card"><button id="closeProfile" class="close">×</button><div id="profileContent"></div></div></div>
+<div id="toast" class="toast"></div></main><script src="/socket.io/socket.io.js"></script><script src="/app.js"></script></body></html>
